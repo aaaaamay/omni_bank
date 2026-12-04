@@ -13,7 +13,6 @@ SELECT c.customer_id,c.email,COALESCE(ac.account_count,0) AS account_count,
 FROM core.customers c LEFT JOIN account_counts ac USING (customer_id)
 LEFT JOIN customer_flow cf USING (customer_id)
 WITH DATA;
-
 CREATE UNIQUE INDEX IF NOT EXISTS uq_mv_customer_flow
 ON analytics.mv_customer_flow(customer_id);
 SELECT email,account_count,gross_volume,net_recorded_flow
